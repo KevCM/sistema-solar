@@ -39,7 +39,7 @@ Funciones principales:
 Requisitos: [Node.js](https://nodejs.org) 20 o superior (incluye npm) y un navegador con soporte para WebGL (Chrome, Edge o Firefox recientes).
 
 ```bash
-git clone <url-de-este-repositorio>
+git clone https://github.com/KevCM/sistema-solar.git
 cd sistema-solar
 npm install
 ```
