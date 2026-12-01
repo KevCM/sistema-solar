@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Simulador interactivo 3D del Sistema Solar en tiempo real con Three.js (WebGL)." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <title>Simulador Interactivo del Sistema Solar</title>
+  </head>
+  <body>
+    <div id="pantalla-carga" role="status" aria-live="polite">
+      <p>Cargando texturas…</p>
+      <div class="pista-carga"><div id="barra-carga"></div></div>
+    </div>
+
+    <aside id="panel-control" aria-label="Controles de la simulación">
+      <h1>Sistema Solar</h1>
+      <p class="fecha" title="Fecha simulada (UTC)"><span id="fecha">—</span></p>
+
+      <div class="fila-botones">
+        <button id="btn-pausa" type="button">⏸ Pausar</button>
+        <button id="btn-hoy" type="button" class="secundario" title="Volver a la fecha actual (H)">Hoy</button>
+      </div>
+
+      <label for="rango-vel" class="etiqueta-velocidad">
+        Velocidad <strong id="val-vel">1×</strong>
+        <span id="val-dias" class="tenue">10 días/s</span>
+      </label>
+      <input type="range" id="rango-vel" min="-1" max="2" step="0.01" value="0" />
+
+      <div class="opciones">
+        <label><input type="checkbox" id="chk-orbitas" checked /> Órbitas</label>
+        <label><input type="checkbox" id="chk-etiquetas" checked /> Etiquetas</label>
+      </div>
+
+      <button id="btn-proyeccion" type="button" class="secundario" title="Alternar proyección (P)">
+        Proyección: Perspectiva
+      </button>
+
+      <details class="ayuda">
+        <summary>Atajos de teclado</summary>
+        <dl>
+          <dt>Espacio</dt><dd>Pausar / reanudar</dd>
+          <dt>0 – 9</dt><dd>Sol, Mercurio … Neptuno, Luna</dd>
+          <dt>Esc</dt><dd>Quitar selección</dd>
+          <dt>+ / −</dt><dd>Velocidad</dd>
+          <dt>O · L</dt><dd>Órbitas · Etiquetas</dd>
+          <dt>P</dt><dd>Perspectiva / ortográfica</dd>
+          <dt>H</dt><dd>Ir a hoy</dd>
+          <dt>Clic</dt><dd>En un planeta muestra sus lunas</dd>
+        </dl>
+      </details>
+
+      <button id="btn-creditos" type="button" class="enlace">Créditos y licencias</button>
+    </aside>
+
+    <div id="app"></div>
+
+    <aside id="panel-info" aria-live="polite" hidden>
+      <button id="cerrar-info" type="button" title="Cerrar (Esc)" aria-label="Cerrar">✕</button>
+      <h2 id="info-nombre"></h2>
+      <p id="info-subtitulo"></p>
+      <div id="info-pestanas" class="pestanas" role="tablist" aria-label="Secciones de información"></div>
+      <div id="info-contenido" role="tabpanel"></div>
+    </aside>
+
+    <dialog id="dialogo-creditos" aria-labelledby="titulo-creditos">
+      <div class="contenido-dialogo">
+        <button id="cerrar-creditos" type="button" aria-label="Cerrar">✕</button>
+        <h2 id="titulo-creditos">Créditos y atribuciones</h2>
+        <p id="creditos-autoria"></p>
+        <ul id="creditos-lista"></ul>
+        <p id="creditos-ia" class="nota"></p>
+      </div>
+    </dialog>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
